@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>QIWI SOUND | Сведение, мастеринг, биты премиум качества</title>
+    <!-- Подключение шрифтов для элегантности -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FCF9F5;  /* тёплый постельный фон */
+            color: #2E2A28;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Постельная палитра: нежный песок, мягкий беж, приглушённый кофе, пыльная роза */
+        :root {
+            --sand: #F7F1E7;
+            --warm-beige: #E5D9CC;
+            --dusty-rose: #CAB8B0;
+            --soft-coffee: #A28C7A;
+            --deep-umber: #5E4B3C;
+            --cream: #FFFBF7;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* герой (начальный блок) */
+        .hero {
+            padding: 80px 0 70px;
+            text-align: center;
+            background: linear-gradient(145deg, #FFFBF7 0%, #F7EFE8 100%);
+            border-radius: 0 0 48px 48px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #EADDD2;
+            backdrop-filter: blur(2px);
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #5E4B3C;
+            margin-bottom: 24px;
+            border: 1px solid #fff6ee;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #3E2C21, #755E4B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero-highlight {
+            font-size: 1.35rem;
+            color: #6D5A4A;
+            max-width: 650px;
+            margin: 0 auto 32px;
+            font-weight: 450;
+        }
+
+        .fresh-tag {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .fresh-item {
+            background: #FFFFFFD9;
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #4F3F32;
+            border: 1px solid #e7dbcf;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Секции общие */
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid #EFE6DE;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 48px;
+            text-align: center;
+            letter-spacing: -0.3px;
+            color: #3D2E23;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #D1C0B2;
+            margin: 14px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Карточки услуг */
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+
+        .price-card {
+            background: var(--cream);
+            border-radius: 32px;
+            padding: 32px 28px;
+            flex: 1 1 280px;
+            max-width: 330px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.25s ease;
+            border: 1px solid #F0E4DA;
+        }
+
+        .price-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+            border-color: #DDCFC2;
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #5E4B3C;
+        }
+
+        .price-desc {
+            font-weight: 500;
+            margin: 12px 0;
+            color: #A28C7A;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .price {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #4F3A28;
+            margin: 20px 0 8px;
+        }
+
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #978373;
+        }
+
+        .price-note {
+            font-size: 0.8rem;
+            color: #B29E8C;
+            margin-bottom: 8px;
+        }
+
+        hr {
+            margin: 24px 0;
+            border: 0;
+            height: 1px;
+            background: #EDE1D6;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-list li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            color: #B59078;
+            font-weight: 700;
+        }
+
+        /* Ссылки соцсетей */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .social-btn {
+            background: #F4EDE5;
+            padding: 12px 28px;
+            border-radius: 54px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #4C3827;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #E3D6CA;
+        }
+
+        .social-btn:hover {
+            background: #EADDD2;
+            color: #2E241E;
+            transform: scale(0.97);
+        }
+
+        /* Q&A блок */
+        .faq-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #FFFFFFE6;
+            border-radius: 28px;
+            padding: 18px 28px;
+            border: 1px solid #F0E2D8;
+            transition: 0.2s;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #4F3A28;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-question span {
+            background: #DDCFC2;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #3A2A1F;
+        }
+
+        .faq-answer {
+            color: #6F5A48;
+            padding-left: 40px;
+            font-size: 0.98rem;
+        }
+
+        /* Почему мы */
+        .why-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .why-card {
+            background: var(--cream);
+            padding: 28px 24px;
+            border-radius: 28px;
+            flex: 1 1 220px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #F0E4DA;
+        }
+
+        .why-icon {
+            font-size: 2.4rem;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .why-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #5C4534;
+        }
+
+        .why-card p {
+            color: #866F5C;
+            font-size: 0.9rem;
+        }
+
+        /* Контакты / footer */
+        .contact-block {
+            background: #F2EAE2;
+            border-radius: 48px;
+            padding: 48px 28px;
+            text-align: center;
+            margin: 20px 0 30px;
+        }
+
+        .contact-block p {
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+
+        .mail-link {
+            font-weight: 600;
+            color: #6E4F39;
+            text-decoration: none;
+            border-bottom: 1px dashed #C7B2A1;
+        }
+
+        .footer-copy {
+            text-align: center;
+            padding: 24px 0 32px;
+            font-size: 0.8rem;
+            color: #B19E8C;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            .hero {
+                padding: 50px 0 40px;
+            }
+            .section {
+                padding: 44px 0;
+            }
+            .price-card {
+                max-width: 100%;
+            }
+            .faq-question {
+                font-size: 1rem;
+            }
+            .faq-answer {
+                padding-left: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div class="badge">✨ QIWI SOUND — СВЕЖИЙ ВЗГЛЯД НА ЗВУК ✨</div>
+        <h1>QIWI SOUND</h1>
+        <div class="hero-highlight">
+            Самые свежие биты, безупречный мастеринг и премиум качество. <br>
+            Мы — пульс новой волны, твой звук зазвучит иначе.
+        </div>
+        <div class="fresh-tag">
+            <span class="fresh-item">🔥 Только актуальные звуки</span>
+            <span class="fresh-item">🎧 Атмосферный продакшн</span>
+            <span class="fresh-item">🏆 Премиум подход к каждому треку</span>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Блок УСЛУГИ И ЦЕНЫ -->
+    <section class="section">
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="pricing-grid">
+            <!-- Beats Обычный -->
+            <div class="price-card">
+                <h3>🎧 Beats</h3>
+                <div class="price-desc">обычная лицензия</div>
+                <div class="price">990₽ <small>- 1500₽</small></div>
+                <div class="price-note">Роялти-фри, чистовой микс</div>
+                <hr>
+                <ul class="service-list">
+                    <li>WAV + MP3</li>
+                    <li>Базовая эксклюзивность</li>
+                    <li>Идеально для соцсетей</li>
+                </ul>
+            </div>
+            <!-- Beats Премиум -->
+            <div class="price-card">
+                <h3>💎 Beats Премиум</h3>
+                <div class="price-desc">полный пакет прав</div>
+                <div class="price">1500₽ <small>- 3000₽</small></div>
+                <div class="price-note">Эксклюзив / коммерция</div>
+                <hr>
+                <ul class="service-list">
+                    <li>Стемы + треки раздельно</li>
+                    <li>Полное право на монетизацию</li>
+                    <li>Индивидуальная доработка</li>
+                </ul>
+            </div>
+            <!-- Мастеринг -->
+            <div class="price-card">
+                <h3>🌀 Мастеринг</h3>
+                <div class="price">500₽ <small>- 990₽</small></div>
+                <div class="price-desc">за трек / объём</div>
+                <hr>
+                <ul class="service-list">
+                    <li>Аналоговая эмуляция</li>
+                    <li>LUFS под стриминг</li>
+                    <li>2 версии на выбор</li>
+                </ul>
+            </div>
+            <!-- Сведение -->
+            <div class="price-card">
+                <h3>🎚️ Сведение</h3>
+                <div class="price">500₽ <small>- 990₽</small></div>
+                <div class="price-desc">от 2х дорожек</div>
+                <hr>
+                <ul class="service-list">
+                    <li>Баланс + глубина</li>
+                    <li>Частотная чистка</li>
+                    <li>Правки до результата</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 32px;">
+            <p style="color:#97816E;">⚡ Цены указаны за один трек, точный прайс после обсуждения задачи. ⚡</p>
+        </div>
+    </section>
+
+    <!-- Блок ПОЧЕМУ СТОИТ ВЗЯТЬ УСЛУГИ -->
+    <section class="section">
+        <h2 class="section-title">Почему выбирают QIWI SOUND</h2>
+        <div class="why-grid">
+            <div class="why-card"><div class="why-icon">🎚️</div><h4>Опыт 360°</h4><p>Сведение, мастеринг, биты — всё под одной крышей. Целостный подход.</p></div>
+            <div class="why-card"><div class="why-icon">🏆</div><h4>Fresh quality</h4><p>Мы в тренде, наши биты звучат свежо и актуально для сцены 2025.</p></div>
+            <div class="why-card"><div class="why-icon">⚡</div><h4>Скорость & комфорт</h4><p>Работаем без дедлайн-стресса, но всегда держим сроки.</p></div>
+            <div class="why-card"><div class="why-icon">💸</div><h4>Честные цены</h4><p>Доступный премиум — от 500₽ до 3000₽, без скрытых наценок.</p></div>
+            <div class="why-card"><div class="why-icon">🎧</div><h4>Звук, который цепляет</h4><p>Глубокий бас, чистота, объём — ваши треки заиграют мощно.</p></div>
+        </div>
+    </section>
+
+    <!-- Блок ВОПРОСЫ И ОТВЕТЫ -->
+    <section class="section">
+        <h2 class="section-title">Вопросы и ответы</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question"><span>❓</span> Какой формат бита я получу?</div>
+                <div class="faq-answer">Все биты поставляются в WAV 24bit, MP3 320kbps. Для премиум-пакета — ещё и раздельные стемы.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><span>❓</span> Сколько правок входит в сведение / мастеринг?</div>
+                <div class="faq-answer">До 2х бесплатных правок. Добиваемся идеального звука, чтобы вы были довольны на 100%.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><span>❓</span> Могу ли я выпустить бит на стриминги (Apple Music, Spotify)?</div>
+                <div class="faq-answer">Да, любой премиум-бит и обычный бит с доп. согласованием дают право на коммерческий релиз. Детали обсудим в лс.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><span>❓</span> Есть ли скидки на пакет услуг (бит + сведение + мастеринг)?</div>
+                <div class="faq-answer">Конечно! При заказе полного цикла — индивидуальная скидка до 15%. Пишите, подберём выгодно.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><span>❓</span> Как долго ждать результат?</div>
+                <div class="faq-answer">Бит — от 1 до 2 дней, сведение/мастеринг до 3 дней. Срочные заказы обсуждаются отдельно.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок СОЦИАЛЬНЫЕ СЕТИ И МАИЛ -->
+    <div class="contact-block">
+        <h3 style="font-size: 1.7rem; font-weight: 600; margin-bottom: 12px;">📞 Связь с нами</h3>
+        <p>Пишите в любое время — обсудим твой проект, дадим консультацию и лучший звук!</p>
+        <div class="social-links">
+            <a href="https://t.me/QIWIQIWISPB" class="social-btn" target="_blank" rel="noopener noreferrer">📱 Telegram</a>
+            <a href="https://vk.ru/qiwi69qiwi" class="social-btn" target="_blank" rel="noopener noreferrer">📘 VK</a>
+            <a href="mailto:vladkytz99@gmail.com" class="social-btn">✉️ Mail</a>
+        </div>
+        <p style="margin-top: 24px;">или просто напишите на почту <a href="mailto:vladkytz99@gmail.com" class="mail-link">vladkytz99@gmail.com</a></p>
+    </div>
+
+    <div class="footer-copy">
+        © 2025 QIWI SOUND — Свежие биты, мастеринг и сведение. Качество, которому доверяют.
+    </div>
+</div>
+
+<!-- Небольшой эффект плавной загрузки + протокол https демонстрация (сайт чистый, но готов к https) -->
+</body>
+</html>
